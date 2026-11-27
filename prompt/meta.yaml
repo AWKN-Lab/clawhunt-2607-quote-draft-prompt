@@ -1,0 +1,19 @@
+name: quote_draft
+version: v1
+task_code: S5-SAI-033
+problem_id: 2607
+model_role: 报价单起草助手
+input:
+  - 线索需求明细（已脱敏）
+  - 最近一次已确认的拜访纪要
+  - 可售产品目录（product_code、名称、计价单位；不含价格）
+  - 本空间可用房源摘要（房型、可容纳工位数、可入驻日期）
+output_schema: schema/quote_draft_schema.json
+post_checks:
+  - product_code 必须在目录内
+  - quantity 不得超出房源容量
+  - cover_note 不得含拦截词：优惠、折扣、立减、赠送
+review_level_default: L2
+review_level_owner: 招商主管
+amount_policy: 不碰任何金额；Schema 不含价格、金额、折扣字段
+fixtures: 12 条虚构需求样例（src/fixtures.py EXAMPLES）

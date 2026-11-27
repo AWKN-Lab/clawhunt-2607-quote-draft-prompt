@@ -1,0 +1,5 @@
+A-phase: 38 passed in 0.07s
+M1-unknown-code-check-disabled: exit=1 last=1 failed in 0.06s
+M2-banned-word-check-disabled: exit=1 last=4 failed in 0.07s
+M3-money-field-lint-disabled: exit=1 last=1 failed in 0.08s
+MUTATION CHECK: PASS (3/3 mutants caught, target restored)
